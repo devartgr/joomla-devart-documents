@@ -4,7 +4,7 @@ Professional document management package for Joomla 6, designed for municipaliti
 
 ![Joomla](https://img.shields.io/badge/Joomla-6.x-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-green)
-![Release](https://img.shields.io/badge/Version-1.1.11-orange)
+![Release](https://img.shields.io/badge/Version-1.1.12-orange)
 ![License](https://img.shields.io/badge/License-GPLv3-red)
 
 ---
@@ -29,6 +29,17 @@ DevArt Documents supports:
 The package includes a component, frontend module, content plugin, editor button, system integration plugin, filesystem plugin, and scheduled task plugin.
 
 ---
+
+## Version 1.1.12
+
+DevArt Documents 1.1.12 fixes Documents list sorting and Folder scan import order after 1.1.11 for Joomla 6 / PHP 8.3+. Title / Created / ID column sorting works again, and folder-scan imports follow natural alphabetical filename order. No changes to storage paths, ACL semantics, routing defaults, or guest public-download cache policy.
+
+### Version 1.1.12 Highlights
+
+- Working Documents list sorts: Title, Created, ID
+- Folder scan imports in natural name order (not filesystem iterator order)
+
+See `CHANGELOG.md` for the full public changelog.
 
 ## Version 1.1.11
 
@@ -527,7 +538,7 @@ Before updating a production website:
 - Run **System → Maintenance → Database** and confirm no problems
 - Clear frontend and CDN caches when necessary
 
-Version 1.1.11 is a safe update from 1.1.10 and earlier 1.1.x / 1.0.1 releases. Always install or update with the full `pkg_devartdocuments` package ZIP. Prefer **1.1.11** for Documents list Trash UX, list limits, and Folder scan folder selector; prefer **1.1.10+** to clear the Maintenance → Database schema warning after 1.1.8 / 1.1.9; prefer **1.1.9+** when selecting existing filenames that contain spaces; prefer **1.1.8+** for the duplicate-alias save fix; prefer **1.1.7+** for security/Cloudflare hardening and search UX; prefer **1.1.6+** when Settings must persist on clean installs or with System Cache enabled.
+Version 1.1.12 is a safe update from 1.1.11 and earlier 1.1.x / 1.0.1 releases. Always install or update with the full `pkg_devartdocuments` package ZIP. Prefer **1.1.12** for Documents list sorting and Folder scan name-order import; prefer **1.1.11+** for Documents list Trash UX, list limits, and Folder scan folder selector; prefer **1.1.10+** to clear the Maintenance → Database schema warning after 1.1.8 / 1.1.9; prefer **1.1.9+** when selecting existing filenames that contain spaces; prefer **1.1.8+** for the duplicate-alias save fix; prefer **1.1.7+** for security/Cloudflare hardening and search UX; prefer **1.1.6+** when Settings must persist on clean installs or with System Cache enabled.
 
 If the site uses Cloudflare Cache Everything, add Bypass Cache Rules (after broad cache rules) for `filter_search`, `task=document.open` / `task=document.download`, administrator, and preferably session Cookie — see README section Cloudflare Cache Everything. Purge public-cached downloads after ACL/unpublish changes.
 
@@ -537,7 +548,7 @@ If the site uses Cloudflare Cache Everything, add Bypass Cache Rules (after broa
 
 Latest release:
 
-`pkg_devartdocuments_v1.1.11.zip`
+`pkg_devartdocuments_v1.1.12.zip`
 
 GitHub releases:
 
@@ -545,7 +556,7 @@ https://github.com/devartgr/joomla-devart-documents/releases
 
 Direct download:
 
-https://github.com/devartgr/joomla-devart-documents/releases/download/v1.1.11/pkg_devartdocuments_v1.1.11.zip
+https://github.com/devartgr/joomla-devart-documents/releases/download/v1.1.12/pkg_devartdocuments_v1.1.12.zip
 
 SHA-256:
 

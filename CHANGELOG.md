@@ -4,6 +4,21 @@ All notable changes to DevArt Documents are documented in this file.
 
 The format is based on Keep a Changelog.
 
+## [1.1.12] - 2026-12-07
+
+Documents list sorting and Folder scan import order after 1.1.11. No changes to storage paths, ACL semantics, routing defaults, or guest public-download cache policy.
+
+### Fixed
+
+- Documents list sorting works for **Title**, **Created** and **ID** (was broken because column headers used SearchTools sort without the required `list[fullordering]` field)
+- Folder scan imports files in natural alphabetical order by relative path/filename instead of arbitrary filesystem iterator order
+
+### Notes
+
+- Requires Joomla 6.0+ and PHP 8.3.0+
+- Install and update only through `pkg_devartdocuments`
+- Already imported documents keep existing IDs; remove and re-import if creation order must match filenames
+
 ## [1.1.11] - 2026-12-07
 
 Administrator Documents list and Folder scan UX after 1.1.10. No changes to storage paths, ACL semantics, routing defaults, or guest public-download cache policy.

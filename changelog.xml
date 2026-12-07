@@ -4,6 +4,21 @@
     <changelog>
         <element>pkg_devartdocuments</element>
         <type>package</type>
+        <version>1.1.12</version>
+        <fix>
+            <item>Documents list column sorting works again for Title, Created and ID (grid.sort with filter_order).</item>
+            <item>Folder scan imports files in natural alphabetical order by relative path/filename instead of filesystem iterator order.</item>
+        </fix>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3.0+.</item>
+            <item>Install and update only through pkg_devartdocuments.</item>
+            <item>Already imported documents keep their existing IDs; re-import after removing records if creation order must match filenames.</item>
+        </note>
+    </changelog>
+
+    <changelog>
+        <element>pkg_devartdocuments</element>
+        <type>package</type>
         <version>1.1.11</version>
         <fix>
             <item>Documents list now uses classic Joomla Trash flow: Trash moves records out of the default list, Status=Trashed shows Empty Trash for permanent delete, and Publish restores. Success messages appear after Trash/Publish/Unpublish/Delete.</item>
