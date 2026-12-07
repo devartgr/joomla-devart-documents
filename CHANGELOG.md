@@ -12,6 +12,7 @@ Documents list sorting and Folder scan import order after 1.1.11. No changes to 
 
 - Documents list sorting works for **Title**, **Created** and **ID** (was broken because column headers used SearchTools sort without the required `list[fullordering]` field)
 - Folder scan imports files in natural alphabetical order by relative path/filename instead of arbitrary filesystem iterator order
+- Greek frontend Open button label: `Ανοιχτά` → `Προβολή` (same-version package rebuild)
 
 ### Notes
 

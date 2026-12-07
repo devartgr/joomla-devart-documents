@@ -8,6 +8,7 @@
         <fix>
             <item>Documents list column sorting works again for Title, Created and ID (grid.sort with filter_order).</item>
             <item>Folder scan imports files in natural alphabetical order by relative path/filename instead of filesystem iterator order.</item>
+            <item>Greek frontend Open button label corrected from Ανοιχτά to Προβολή (same-version package rebuild).</item>
         </fix>
         <note>
             <item>Requires Joomla 6.0+ and PHP 8.3.0+.</item>
