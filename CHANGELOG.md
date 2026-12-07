@@ -4,6 +4,27 @@ All notable changes to DevArt Documents are documented in this file.
 
 The format is based on Keep a Changelog.
 
+## [1.1.11] - 2026-12-07
+
+Administrator Documents list and Folder scan UX after 1.1.10. No changes to storage paths, ACL semantics, routing defaults, or guest public-download cache policy.
+
+### Added
+
+- Folder scan profile **Watched folder** is a selector of existing folders under the configured storage root (instead of manual path typing)
+
+### Fixed
+
+- Documents list uses classic Joomla Trash: Trash removes items from the default list, Status=Trashed shows Empty Trash for permanent delete, Publish restores
+- Trash / Publish / Unpublish / Delete now show success messages
+- Status (and other list filters) apply on change without an extra Search click
+- Documents list limit selector: 20 / 50 / 100 / 200 / 500
+
+### Notes
+
+- Requires Joomla 6.0+ and PHP 8.3.0+
+- Install and update only through `pkg_devartdocuments`
+- Physical files on disk are still not deleted by Trash or Empty Trash
+
 ## [1.1.10] - 2026-11-17
 
 Installer schema alignment hotfix after 1.1.9. No changes to storage paths, ACL semantics, routing defaults, or guest public-download cache policy.

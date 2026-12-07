@@ -4,6 +4,24 @@
     <changelog>
         <element>pkg_devartdocuments</element>
         <type>package</type>
+        <version>1.1.11</version>
+        <fix>
+            <item>Documents list now uses classic Joomla Trash flow: Trash moves records out of the default list, Status=Trashed shows Empty Trash for permanent delete, and Publish restores. Success messages appear after Trash/Publish/Unpublish/Delete.</item>
+            <item>Documents list Status/Category/Folder scan/Extension filters submit on change (no extra Search click). List limit selector offers 20/50/100/200/500.</item>
+        </fix>
+        <addition>
+            <item>Folder scan profile Watched folder is a selector of existing folders under the configured storage root instead of a manual path field.</item>
+        </addition>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3.0+.</item>
+            <item>Install and update only through pkg_devartdocuments.</item>
+            <item>Physical files on disk are still not deleted by Trash or Empty Trash.</item>
+        </note>
+    </changelog>
+
+    <changelog>
+        <element>pkg_devartdocuments</element>
+        <type>package</type>
         <version>1.1.10</version>
         <fix>
             <item>After installing 1.1.8 / 1.1.9, System Maintenance Database no longer reports a false Database version does not match for DevArt Documents. Postflight now aligns #__schemas with the highest sql/updates marker, and markers are added for 1.1.8, 1.1.9, and 1.1.10 (no structural DDL).</item>
