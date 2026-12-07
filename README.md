@@ -4,7 +4,7 @@ Professional document management package for Joomla 6, designed for municipaliti
 
 ![Joomla](https://img.shields.io/badge/Joomla-6.x-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-green)
-![Release](https://img.shields.io/badge/Version-1.1.12-orange)
+![Release](https://img.shields.io/badge/Version-1.1.13-orange)
 ![License](https://img.shields.io/badge/License-GPLv3-red)
 
 ---
@@ -29,6 +29,21 @@ DevArt Documents supports:
 The package includes a component, frontend module, content plugin, editor button, system integration plugin, filesystem plugin, and scheduled task plugin.
 
 ---
+
+## Version 1.1.13
+
+DevArt Documents 1.1.13 improves category-menu document SEF, Search visibility, Settings Search UI, Greek site strings, PDF indexing on hosts that block shell helpers, and progressive Search Index batches after 1.1.12 for Joomla 6 / PHP 8.3+. No changes to storage paths, ACL semantics, or guest public-download cache policy.
+
+### Version 1.1.13 Highlights
+
+- Document URLs prefer dedicated category menus (including `content_scope=categories` + single `catids`, e.g. `/docs/go-on/…`)
+- Menu/category Show/Hide for the frontend Search box
+- Settings → Search hides external DB fields unless External backend is selected
+- PDF indexing: clear `proc_open` notice, PHP embedded-text fallback when shell helpers are blocked; pending also retries failed
+- Index all pending / failed runs in short AJAX steps with progress (indexed / skipped / failed reported separately)
+- Note: production PDF full-text needs `pdftotext` + `proc_open` allowed for the site
+
+See `CHANGELOG.md` for the full public changelog.
 
 ## Version 1.1.12
 
@@ -538,7 +553,7 @@ Before updating a production website:
 - Run **System → Maintenance → Database** and confirm no problems
 - Clear frontend and CDN caches when necessary
 
-Version 1.1.12 is a safe update from 1.1.11 and earlier 1.1.x / 1.0.1 releases. Always install or update with the full `pkg_devartdocuments` package ZIP. Prefer **1.1.12** for Documents list sorting and Folder scan name-order import; prefer **1.1.11+** for Documents list Trash UX, list limits, and Folder scan folder selector; prefer **1.1.10+** to clear the Maintenance → Database schema warning after 1.1.8 / 1.1.9; prefer **1.1.9+** when selecting existing filenames that contain spaces; prefer **1.1.8+** for the duplicate-alias save fix; prefer **1.1.7+** for security/Cloudflare hardening and search UX; prefer **1.1.6+** when Settings must persist on clean installs or with System Cache enabled.
+Version 1.1.13 is a safe update from 1.1.12 and earlier 1.1.x / 1.0.1 releases. Always install or update with the full `pkg_devartdocuments` package ZIP. Prefer **1.1.13** for category-menu document SEF, progressive Search Index UI, Search show/hide, Settings Search UI, Greek site labels, and PDF indexing fallbacks; prefer **1.1.12+** for Documents list sorting and Folder scan name-order import; prefer **1.1.11+** for Documents list Trash UX, list limits, and Folder scan folder selector; prefer **1.1.10+** to clear the Maintenance → Database schema warning after 1.1.8 / 1.1.9; prefer **1.1.9+** when selecting existing filenames that contain spaces; prefer **1.1.8+** for the duplicate-alias save fix; prefer **1.1.7+** for security/Cloudflare hardening and search UX; prefer **1.1.6+** when Settings must persist on clean installs or with System Cache enabled.
 
 If the site uses Cloudflare Cache Everything, add Bypass Cache Rules (after broad cache rules) for `filter_search`, `task=document.open` / `task=document.download`, administrator, and preferably session Cookie — see README section Cloudflare Cache Everything. Purge public-cached downloads after ACL/unpublish changes.
 
@@ -548,7 +563,7 @@ If the site uses Cloudflare Cache Everything, add Bypass Cache Rules (after broa
 
 Latest release:
 
-`pkg_devartdocuments_v1.1.12.zip`
+`pkg_devartdocuments_v1.1.13.zip`
 
 GitHub releases:
 
@@ -556,11 +571,11 @@ https://github.com/devartgr/joomla-devart-documents/releases
 
 Direct download:
 
-https://github.com/devartgr/joomla-devart-documents/releases/download/v1.1.12/pkg_devartdocuments_v1.1.12.zip
+https://github.com/devartgr/joomla-devart-documents/releases/download/v1.1.13/pkg_devartdocuments_v1.1.13.zip
 
 SHA-256:
 
-`614ac39868c1dcede0b0405865e53baecf22d24b95609a4ea9970c15e3ce5111`
+`2f31bc764ab3a14a1408409ceb948341a78759a7597f7484c27f211b7d775339`
 
 ---
 

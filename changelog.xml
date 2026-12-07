@@ -4,6 +4,31 @@
     <changelog>
         <element>pkg_devartdocuments</element>
         <type>package</type>
+        <version>1.1.13</version>
+        <fix>
+            <item>Document SEF URLs use a dedicated category menu Itemid, including menus bound via content_scope=categories and a single catids value (e.g. /docs/go-on/… instead of /docs/{id}-alias/…).</item>
+            <item>Settings Search tab hides external MariaDB fields unless Search index backend is External.</item>
+            <item>Greek site language quality for document count and search labels.</item>
+            <item>PDF full-text indexing: softer pdftotext detection, clear message when proc_open is disabled, pure-PHP text fallback when shell helpers are blocked, and Index all pending also retries failed rows.</item>
+            <item>Index all pending / failed uses short AJAX batches with a progress bar instead of one long request that can time out the site.</item>
+            <item>Without proc_open, PDFs with no extractable embedded text are marked skipped (not failed); indexer shows a summary of remaining failure messages.</item>
+            <item>Indexer progress reports indexed / skipped / failed separately (skipped is no longer labelled succeeded).</item>
+        </fix>
+        <addition>
+            <item>Menu and category Show/Hide for the frontend Search box (global search_enabled remains the master switch).</item>
+        </addition>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3.0+.</item>
+            <item>Install and update only through pkg_devartdocuments.</item>
+            <item>Reliable PDF full-text indexing needs pdftotext and PHP proc_open allowed for that site. Pure-PHP fallback is best-effort only.</item>
+            <item>PHP PDF fallback extracts simple embedded text only (no OCR). Image-only and many production text PDFs are skipped when shell helpers are blocked.</item>
+            <item>Use the progressive Index-all UI for large libraries so requests do not time out.</item>
+        </note>
+    </changelog>
+
+    <changelog>
+        <element>pkg_devartdocuments</element>
+        <type>package</type>
         <version>1.1.12</version>
         <fix>
             <item>Documents list column sorting works again for Title, Created and ID (grid.sort with filter_order).</item>

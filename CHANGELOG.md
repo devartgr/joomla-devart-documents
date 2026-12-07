@@ -4,6 +4,32 @@ All notable changes to DevArt Documents are documented in this file.
 
 The format is based on Keep a Changelog.
 
+## [1.1.13] - 2026-12-07
+
+Category submenu document SEF, Search visibility toggles, Settings Search UI, Greek site strings, and PDF indexing fallbacks after 1.1.12. No changes to storage paths, ACL semantics, or guest public-download cache policy.
+
+### Added
+
+- Menu and category **Show/Hide Search** for the frontend search box (`search_enabled` remains the global master switch)
+
+### Fixed
+
+- Document links now prefer a dedicated category menu Itemid, including menus that bind the category via `content_scope=categories` + a single `catids` value (e.g. `/docs/go-on/…` instead of `/docs/{id}-alias/…`)
+- Settings → Search hides external MariaDB fields unless backend is External
+- Greek site strings: document count and search result labels (spacing and wording)
+- PDF indexing on hosts that block shell helpers: softer `pdftotext` detection, clear `proc_open` disabled notice, pure-PHP embedded-text fallback, and **Index all pending** also retries failed rows
+- **Index all pending / failed** no longer runs in one long HTTP request (site timeout); it advances in short AJAX batches with a progress bar (pause/resume)
+- When `proc_open` is disabled, PDFs with no extractable embedded text are marked **skipped** (not failed); indexer shows a summary of remaining failure messages; PHP FlateDecode inflate tries additional common variants
+- Indexer progress / batch messages report **indexed / skipped / failed** separately (skipped was previously counted as “succeeded”)
+
+### Notes
+
+- Requires Joomla 6.0+ and PHP 8.3.0+
+- Install and update only through `pkg_devartdocuments`
+- Reliable PDF full-text indexing needs the server `pdftotext` binary **and** PHP `proc_open` allowed for that site (e.g. Plesk domain PHP / FPM pool). Pure-PHP fallback is best-effort only and cannot replace `pdftotext` for typical production PDFs
+- PHP PDF fallback extracts simple embedded text only (no OCR); image-only and many real-world text PDFs are skipped when shell helpers are blocked
+- Use the progressive Index-all UI for large libraries so requests do not time out
+
 ## [1.1.12] - 2026-12-07
 
 Documents list sorting and Folder scan import order after 1.1.11. No changes to storage paths, ACL semantics, routing defaults, or guest public-download cache policy.
