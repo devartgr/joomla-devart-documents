@@ -4,7 +4,7 @@ Professional document management package for Joomla 6, designed for municipaliti
 
 ![Joomla](https://img.shields.io/badge/Joomla-6.x-blue)
 ![PHP](https://img.shields.io/badge/PHP-8.3%2B-green)
-![Release](https://img.shields.io/badge/Version-1.1.14-orange)
+![Release](https://img.shields.io/badge/Version-1.1.15-orange)
 ![License](https://img.shields.io/badge/License-GPLv3-red)
 
 ---
@@ -29,6 +29,18 @@ DevArt Documents supports:
 The package includes a component, frontend module, content plugin, editor button, system integration plugin, filesystem plugin, and scheduled task plugin.
 
 ---
+
+## Version 1.1.15
+
+DevArt Documents 1.1.15 keeps local file choose/upload/replace on the native Media Select flow and adds optional physical-file deletion on Empty Trash after 1.1.14 for Joomla 6 / PHP 8.3+. No second local Upload field on the document form. No changes to guest public-download cache policy.
+
+### Version 1.1.15 Highlights
+
+- Local: only Media **Select file** for choose / upload / replace (same filename in Media overwrites on disk); Drive keeps its own upload field
+- Optional **Also delete physical files** on Empty Trash (local unshared files only; shared paths kept; symlinks refused)
+- Select file opens Media in the selected category storage folder after category change
+
+See `CHANGELOG.md` for the full public changelog.
 
 ## Version 1.1.14
 
@@ -571,7 +583,7 @@ Before updating a production website:
 - Run **System → Maintenance → Database** and confirm no problems
 - Clear frontend and CDN caches when necessary
 
-Version 1.1.14 is a safe update from earlier 1.1.x / 1.0.1 releases. Always install or update with the full `pkg_devartdocuments` package ZIP. Prefer **1.1.14+** for document file-picker / category storage-folder resolution, Media adapter real folder name, Settings `core.admin`, dangerous-extension blocking, Drive stream safety, session unlock on transfers, search eligibility before the 2000-ID cap, PDF extraction limits, backup round-trip limits, description HTML formatting, and large-site scan/index hardening; prefer **1.1.13+** for category-menu document SEF, progressive Search Index UI, Search show/hide, Settings Search UI, Greek site labels, and PDF indexing fallbacks; prefer **1.1.12+** for Documents list sorting and Folder scan name-order import; prefer **1.1.11+** for Documents list Trash UX, list limits, and Folder scan folder selector; prefer **1.1.10+** to clear the Maintenance → Database schema warning after 1.1.8 / 1.1.9; prefer **1.1.9+** when selecting existing filenames that contain spaces; prefer **1.1.8+** for the duplicate-alias save fix; prefer **1.1.7+** for security/Cloudflare hardening and search UX; prefer **1.1.6+** when Settings must persist on clean installs or with System Cache enabled.
+Version 1.1.15 is a safe update from 1.1.14 and earlier 1.1.x / 1.0.1 releases. Always install or update with the full `pkg_devartdocuments` package ZIP. Prefer **1.1.15+** for Media-only local Select file and optional Empty Trash physical-file delete; prefer **1.1.14+** for document file-picker / category storage-folder resolution, Media adapter real folder name, Settings `core.admin`, dangerous-extension blocking, Drive stream safety, session unlock on transfers, search eligibility before the 2000-ID cap, PDF extraction limits, backup round-trip limits, description HTML formatting, and large-site scan/index hardening; prefer **1.1.13+** for category-menu document SEF, progressive Search Index UI, Search show/hide, Settings Search UI, Greek site labels, and PDF indexing fallbacks; prefer **1.1.12+** for Documents list sorting and Folder scan name-order import; prefer **1.1.11+** for Documents list Trash UX, list limits, and Folder scan folder selector; prefer **1.1.10+** to clear the Maintenance → Database schema warning after 1.1.8 / 1.1.9; prefer **1.1.9+** when selecting existing filenames that contain spaces; prefer **1.1.8+** for the duplicate-alias save fix; prefer **1.1.7+** for security/Cloudflare hardening and search UX; prefer **1.1.6+** when Settings must persist on clean installs or with System Cache enabled.
 
 If the site uses Cloudflare Cache Everything, add Bypass Cache Rules (after broad cache rules) for `filter_search`, `task=document.open` / `task=document.download`, administrator, and preferably session Cookie — see README section Cloudflare Cache Everything. Purge public-cached downloads after ACL/unpublish changes.
 
@@ -581,7 +593,7 @@ If the site uses Cloudflare Cache Everything, add Bypass Cache Rules (after broa
 
 Latest release:
 
-`pkg_devartdocuments_v1.1.14.zip`
+`pkg_devartdocuments_v1.1.15.zip`
 
 GitHub releases:
 
@@ -589,11 +601,11 @@ https://github.com/devartgr/joomla-devart-documents/releases
 
 Direct download:
 
-https://github.com/devartgr/joomla-devart-documents/releases/download/v1.1.14/pkg_devartdocuments_v1.1.14.zip
+https://github.com/devartgr/joomla-devart-documents/releases/download/v1.1.15/pkg_devartdocuments_v1.1.15.zip
 
 SHA-256:
 
-`078c053e081456ddd67ff270ac45b97c923834c886cad750e72fec49a9404c45`
+`2ee778cf5cd69c413b8c4dd3156c4b3c16aee4987e81267a9bbae2a05a03683b`
 
 ---
 

@@ -4,6 +4,26 @@
     <changelog>
         <element>pkg_devartdocuments</element>
         <type>package</type>
+        <version>1.1.15</version>
+        <addition>
+            <item>Empty Trash optional Also delete physical files (default off); removes unshared local storage files only; shared paths kept including leading-slash variants; leaf and intermediate symlinks under the storage root refused; Google Drive and URL never deleted remotely; reports deleted, skipped shared, failed, or none.</item>
+        </addition>
+        <change>
+            <item>Local documents use only Joomla Media Select file for choose, upload, and replace; uploading the same filename in Media overwrites the file on disk, then select and save; no second Upload field on the document form for local storage.</item>
+            <item>Document form Select file opens Media in the selected category storage folder after the category changes (falls back to storage root when no category is set).</item>
+            <item>Select-file and Empty Trash help text warn that Media Manager delete or replace can affect every document that shares the same file.</item>
+        </change>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3.0+.</item>
+            <item>Install and update only through pkg_devartdocuments.</item>
+            <item>Physical delete on Empty Trash is opt-in per action, not a Settings default.</item>
+            <item>Includes all 1.1.14 fixes.</item>
+        </note>
+    </changelog>
+
+    <changelog>
+        <element>pkg_devartdocuments</element>
+        <type>package</type>
         <version>1.1.14</version>
         <security>
             <item>Tools → Settings, Google Drive OAuth, and Search index DB connection tests require core.admin (was core.manage); Settings links are hidden without that privilege.</item>

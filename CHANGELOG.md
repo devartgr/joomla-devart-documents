@@ -4,6 +4,27 @@ All notable changes to DevArt Documents are documented in this file.
 
 The format is based on Keep a Changelog.
 
+## [1.1.15] - 2026-12-08
+
+Local choose/upload/replace stays on the native Media **Select file** flow, plus optional physical-file deletion on Empty Trash, after 1.1.14 for Joomla 6 / PHP 8.3+. Empty Trash still keeps files unless the admin opts in. No changes to guest public-download cache policy.
+
+### Added
+
+- Empty Trash checkbox **Also delete physical files** (default off): when permanently deleting trashed local documents, may remove the storage file only if no other document still links to it (shared paths kept, including leading-`/` variants; leaf and intermediate symlinks under the storage root refused; Google Drive / URL never deleted remotely). Reports deleted / skipped shared / failed / none.
+
+### Changed
+
+- Local documents use only Joomla Media **Select file** for choose / upload / replace. Uploading the same filename in Media overwrites the file on disk; then select it and save. No second Upload field on the document form for local storage (Drive upload field unchanged)
+- Select file opens Media in the selected category storage folder after the category changes (falls back to storage root when no category is set)
+- Select-file and Empty Trash help text warn that Media Manager delete / replace can affect every document that shares the same file
+
+### Notes
+
+- Requires Joomla 6.0+ and PHP 8.3.0+
+- Install and update only through `pkg_devartdocuments`
+- Physical delete on Empty Trash is opt-in per action (not a Settings default)
+- Includes all 1.1.14 fixes
+
 ## [1.1.14] - 2026-12-08
 
 Security, search, Drive/download, indexing, and large-site hardening after 1.1.13 for Joomla 6 / PHP 8.3+. Covers description HTML, Settings ACL, dangerous-extension blocking, folder scan and search-index scale fixes, Google Drive stream safety, session unlock on transfers, PDF extraction limits, metadata backup round-trip limits, and a Joomla 7 readiness slice. Also fixes document Media picker paths so category storage folders (not aliases) open correctly and the adapter shows the real storage root name (e.g. `pdf`). No changes to guest public-download cache policy. **Tools → Settings and related credential actions now require `core.admin`.**
