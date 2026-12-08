@@ -32,7 +32,7 @@ The package includes a component, frontend module, content plugin, editor button
 
 ## Version 1.1.14
 
-DevArt Documents 1.1.14 hardens security, search, Google Drive streaming, downloads, PDF extraction, metadata backup, and large-site indexing after 1.1.13 for Joomla 6 / PHP 8.3+. No changes to storage paths or guest public-download cache policy. **Tools → Settings and related credential actions now require `core.admin`.**
+DevArt Documents 1.1.14 hardens security, search, Google Drive streaming, downloads, PDF extraction, metadata backup, and large-site indexing after 1.1.13 for Joomla 6 / PHP 8.3+. Also fixes document Media picker paths so category storage folders (not aliases) open correctly and the adapter shows the real storage root name (e.g. `pdf`). No changes to guest public-download cache policy. **Tools → Settings and related credential actions now require `core.admin`.**
 
 ### Version 1.1.14 Highlights
 
@@ -43,6 +43,7 @@ DevArt Documents 1.1.14 hardens security, search, Google Drive streaming, downlo
 - Search applies listing eligibility before the 2000-ID safety cap; category menus no longer lose content matches via `whereIn` placeholders; FULLTEXT failures fall back to LIKE again
 - Folder scan can complete trees over 10 000 files across runs; external index admin writes fail loud; backup export/import share 10 000-document / 10 MB limits
 - Scheduled Index-all: one attempt per failed document per run; task `batch_size` 0 uses Settings batch size
+- Change File / Select uses `devart_storage_folder` (e.g. `pdf/go_on`) instead of the category alias; Media adapter shows the real storage root name
 - Joomla 7 readiness slice: `DatabaseFactory::getDriver()` for external index DB; table `check()` throws
 
 See `CHANGELOG.md` for the full public changelog.
@@ -570,7 +571,7 @@ Before updating a production website:
 - Run **System → Maintenance → Database** and confirm no problems
 - Clear frontend and CDN caches when necessary
 
-Version 1.1.14 is a safe update from 1.1.13 and earlier 1.1.x / 1.0.1 releases. Always install or update with the full `pkg_devartdocuments` package ZIP. Prefer **1.1.14** for Settings `core.admin`, dangerous-extension blocking, Drive stream safety, session unlock on transfers, search eligibility before the 2000-ID cap, PDF extraction limits, backup round-trip limits, description HTML formatting, and large-site scan/index hardening; prefer **1.1.13+** for category-menu document SEF, progressive Search Index UI, Search show/hide, Settings Search UI, Greek site labels, and PDF indexing fallbacks; prefer **1.1.12+** for Documents list sorting and Folder scan name-order import; prefer **1.1.11+** for Documents list Trash UX, list limits, and Folder scan folder selector; prefer **1.1.10+** to clear the Maintenance → Database schema warning after 1.1.8 / 1.1.9; prefer **1.1.9+** when selecting existing filenames that contain spaces; prefer **1.1.8+** for the duplicate-alias save fix; prefer **1.1.7+** for security/Cloudflare hardening and search UX; prefer **1.1.6+** when Settings must persist on clean installs or with System Cache enabled.
+Version 1.1.14 is a safe update from earlier 1.1.x / 1.0.1 releases. Always install or update with the full `pkg_devartdocuments` package ZIP. Prefer **1.1.14+** for document file-picker / category storage-folder resolution, Media adapter real folder name, Settings `core.admin`, dangerous-extension blocking, Drive stream safety, session unlock on transfers, search eligibility before the 2000-ID cap, PDF extraction limits, backup round-trip limits, description HTML formatting, and large-site scan/index hardening; prefer **1.1.13+** for category-menu document SEF, progressive Search Index UI, Search show/hide, Settings Search UI, Greek site labels, and PDF indexing fallbacks; prefer **1.1.12+** for Documents list sorting and Folder scan name-order import; prefer **1.1.11+** for Documents list Trash UX, list limits, and Folder scan folder selector; prefer **1.1.10+** to clear the Maintenance → Database schema warning after 1.1.8 / 1.1.9; prefer **1.1.9+** when selecting existing filenames that contain spaces; prefer **1.1.8+** for the duplicate-alias save fix; prefer **1.1.7+** for security/Cloudflare hardening and search UX; prefer **1.1.6+** when Settings must persist on clean installs or with System Cache enabled.
 
 If the site uses Cloudflare Cache Everything, add Bypass Cache Rules (after broad cache rules) for `filter_search`, `task=document.open` / `task=document.download`, administrator, and preferably session Cookie — see README section Cloudflare Cache Everything. Purge public-cached downloads after ACL/unpublish changes.
 
@@ -592,7 +593,7 @@ https://github.com/devartgr/joomla-devart-documents/releases/download/v1.1.14/pk
 
 SHA-256:
 
-`c2133d98c4f866b67242cdbb516f697ab299f0ae76a2bba6d706f79f53f67620`
+`078c053e081456ddd67ff270ac45b97c923834c886cad750e72fec49a9404c45`
 
 ---
 

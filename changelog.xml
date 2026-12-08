@@ -28,6 +28,9 @@
             <item>Category-scoped search eligibility uses inline catid lists so index lookups do not lose whereIn placeholders.</item>
             <item>Phrase FULLTEXT query failures again trigger the chunk LIKE fallback.</item>
             <item>Metadata backup export stops after MAX_DOCUMENTS + 1 rows when rejecting oversized libraries.</item>
+            <item>Document Change File / Select opens the category storage folder (and the existing file parent folder) instead of the category alias, fixing File or Folder not found when alias and folder differ (e.g. go-on vs go_on).</item>
+            <item>Folder-scan category folder map prefers devart_storage_folder over legacy alias mode.</item>
+            <item>Media Manager DevArt Documents adapter shows the real storage root folder name (e.g. pdf) instead of a hardcoded documents label.</item>
         </fix>
         <change>
             <item>External search-index DB connections use DatabaseFactory::getDriver instead of deprecated DatabaseDriver::getInstance.</item>

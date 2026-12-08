@@ -6,7 +6,7 @@ The format is based on Keep a Changelog.
 
 ## [1.1.14] - 2026-12-08
 
-Security, search, Drive/download, indexing, and large-site hardening after 1.1.13 for Joomla 6 / PHP 8.3+. Covers description HTML, Settings ACL, dangerous-extension blocking, folder scan and search-index scale fixes, Google Drive stream safety, session unlock on transfers, PDF extraction limits, metadata backup round-trip limits, and a Joomla 7 readiness slice. No changes to storage paths or guest public-download cache policy. **Tools → Settings and related credential actions now require `core.admin`.**
+Security, search, Drive/download, indexing, and large-site hardening after 1.1.13 for Joomla 6 / PHP 8.3+. Covers description HTML, Settings ACL, dangerous-extension blocking, folder scan and search-index scale fixes, Google Drive stream safety, session unlock on transfers, PDF extraction limits, metadata backup round-trip limits, and a Joomla 7 readiness slice. Also fixes document Media picker paths so category storage folders (not aliases) open correctly and the adapter shows the real storage root name (e.g. `pdf`). No changes to guest public-download cache policy. **Tools → Settings and related credential actions now require `core.admin`.**
 
 ### Security
 
@@ -36,6 +36,9 @@ Security, search, Drive/download, indexing, and large-site hardening after 1.1.1
 - Category-scoped search eligibility embeds integer `catid` lists in SQL (not `whereIn` placeholders), so category-menu content search no longer returns empty results
 - Phrase FULLTEXT query failures again trigger the chunk LIKE fallback (successful empty hits stay empty)
 - Metadata backup export reads at most `MAX_DOCUMENTS + 1` rows before rejecting oversized libraries
+- Document **Change File / Select** opens the category `devart_storage_folder` (and the existing file’s parent folder when present) instead of the category alias, which caused “File or Folder not found” when alias and folder differed (e.g. `go-on` vs `go_on`)
+- Folder-scan category folder map uses the same `devart_storage_folder` preference (legacy `devart_storage_mode=alias` no longer overrides a configured custom folder name)
+- Media Manager DevArt Documents adapter shows the real storage root folder name (e.g. `pdf`) instead of a hardcoded `documents` label
 
 ### Changed
 
