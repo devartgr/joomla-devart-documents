@@ -4,6 +4,53 @@ All notable changes to DevArt Documents are documented in this file.
 
 The format is based on Keep a Changelog.
 
+## [1.1.14] - 2026-12-08
+
+Security, search, Drive/download, indexing, and large-site hardening after 1.1.13 for Joomla 6 / PHP 8.3+. Covers description HTML, Settings ACL, dangerous-extension blocking, folder scan and search-index scale fixes, Google Drive stream safety, session unlock on transfers, PDF extraction limits, metadata backup round-trip limits, and a Joomla 7 readiness slice. No changes to storage paths or guest public-download cache policy. **Tools → Settings and related credential actions now require `core.admin`.**
+
+### Security
+
+- Tools → Settings (view/save), Google Drive connect/disconnect/OAuth callback, and Search index DB connection tests require `core.admin` (was `core.manage`)
+- Settings links on Dashboard, Tools, Search index and Folder scan are hidden without `core.admin`
+- File intake (upload, media select, Drive link, folder scan, Settings save, installer merge) uses `AllowedExtensions::safeFromParams`, so dangerous types (`php`, `html`, `js`, …) cannot be allowed even if listed in Settings
+- Installer loads `AllowedExtensions` from the installed admin helper path on fresh install
+- Installer storage protection helper path no longer includes a spurious `/admin` segment
+- When External MariaDB index is configured but unreachable, admin index writes no longer silently fall back to the Joomla database; document save/delete/folder import still succeed and report a generic index failure; technical DB details go to the Joomla log (`com_devartdocuments.search`)
+- Google Drive open/download validates upstream HTTP status before sending body bytes (no 403/404 JSON mixed into file streams on retries)
+- Document open/download releases the PHP session lock before long transfers
+- `pdftotext` extraction uses a 60s timeout, 8 MB output cap, and guaranteed temp-file cleanup
+- Pure-PHP PDF inflate passes the 8 MB limit as `max_length` to `gzuncompress` / `gzinflate`
+- Metadata backup export and import share the same 10,000-document / 10 MB limits
+
+### Fixed
+
+- Document and tag descriptions keep safe HTML formatting (paragraphs, emphasis, links); dangerous tags/attributes remain blocked. **Existing sites will start showing description formatting that was previously stripped.**
+- Scheduled Index-all (`runUntilComplete`) attempts each failed document at most once per run; later runs still retry failures
+- Scheduled task `batch_size` of `0` falls back to Settings indexer batch size (was forced to 1)
+- GitHub repo parsing no longer truncates names ending in `t`/`i`/`g`; failed download-count API calls are suppressed for 15 minutes via `failed_until`
+- Search Index joined query no longer compares `modified_at` DATETIME to `''` (MySQL 8-safe)
+- Folder scan collects/sorts candidate paths first and reads mime/size/mtime only on import, so trees larger than 10 000 files can complete across repeated runs
+- Pure-PHP PDF text fallback uses stream offsets and a bounded dictionary window, with per-stream inflate size limits
+- Search content ID lookups keep the newest documents when the 2000-ID safety cap applies (`ORDER BY document_id DESC`)
+- Search index ID lookups apply listing eligibility (published + category/tag scope + view ACL) before the 2000-ID safety cap; external indexes fetch candidates progressively with a work limit
+- Category-scoped search eligibility embeds integer `catid` lists in SQL (not `whereIn` placeholders), so category-menu content search no longer returns empty results
+- Phrase FULLTEXT query failures again trigger the chunk LIKE fallback (successful empty hits stay empty)
+- Metadata backup export reads at most `MAX_DOCUMENTS + 1` rows before rejecting oversized libraries
+
+### Changed
+
+- External search-index DB connections use `DatabaseFactory::getDriver()` instead of deprecated `DatabaseDriver::getInstance()`
+- Document, Tag, and Folder batch table `check()` validation throws `RuntimeException` (AdminModel still maps save failures to form messages on Joomla 6)
+
+### Notes
+
+- Requires Joomla 6.0+ and PHP 8.3.0+
+- Install and update only through `pkg_devartdocuments`
+- Description formatting change is intentional and visible on frontend listings/detail/module/content plugin cards
+- Sites that previously granted Settings to Manager groups must grant component `Configure` / `core.admin` (or use Super User) after update
+- Reliable PDF full-text indexing still needs server `pdftotext` **and** PHP `proc_open` for that site; pure-PHP fallback remains best-effort
+- DocumentModel form validation still uses `setError` until Joomla provides a FormController replacement for that path
+- Includes all 1.1.13 / 1.1.12 / 1.1.11 / 1.1.10 / 1.1.9 / 1.1.8 / 1.1.7 fixes
 ## [1.1.13] - 2026-12-07
 
 Category submenu document SEF, Search visibility toggles, Settings Search UI, Greek site strings, and PDF indexing fallbacks after 1.1.12. No changes to storage paths, ACL semantics, or guest public-download cache policy.

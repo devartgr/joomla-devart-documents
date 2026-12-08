@@ -4,6 +4,49 @@
     <changelog>
         <element>pkg_devartdocuments</element>
         <type>package</type>
+        <version>1.1.14</version>
+        <security>
+            <item>Tools → Settings, Google Drive OAuth, and Search index DB connection tests require core.admin (was core.manage); Settings links are hidden without that privilege.</item>
+            <item>File intake uses AllowedExtensions::safeFromParams so dangerous types (php, html, js, …) cannot be allowed from Settings or installer defaults.</item>
+            <item>Installer AllowedExtensions merge works on fresh install; storage protection helper path no longer includes a spurious /admin segment.</item>
+            <item>External index admin writes no longer silently fall back to the Joomla database; save/delete/folder import report generic index failures and log technical details.</item>
+            <item>Google Drive open/download validates upstream HTTP status before sending body bytes (no error JSON mixed into file streams).</item>
+            <item>Document open/download releases the PHP session lock before long transfers.</item>
+            <item>pdftotext extraction uses a 60s timeout, 8 MB output cap, and guaranteed temp-file cleanup; PHP PDF inflate uses max_length.</item>
+            <item>Metadata backup export and import share 10,000-document and 10 MB limits.</item>
+        </security>
+        <fix>
+            <item>Document and tag descriptions keep safe HTML formatting; dangerous tags remain blocked. Existing sites will show previously stripped formatting.</item>
+            <item>Scheduled Index-all attempts each failed document at most once per run; later runs still retry failures.</item>
+            <item>Scheduled task batch_size 0 falls back to Settings indexer batch size instead of forcing 1.</item>
+            <item>GitHub repo parsing no longer truncates names ending in t/i/g; failed download-count API calls are cached briefly via failed_until.</item>
+            <item>Search Index joined query no longer compares modified_at DATETIME to an empty string (MySQL 8-safe).</item>
+            <item>Folder scan collects/sorts candidate paths first so trees larger than 10 000 files can complete across repeated runs.</item>
+            <item>Pure-PHP PDF text fallback uses stream offsets, a bounded dictionary window, and per-stream inflate size limits.</item>
+            <item>Search content ID lookups keep the newest documents when the 2000-ID safety cap applies.</item>
+            <item>Search index ID lookups apply listing eligibility (published + scope + view ACL) before the 2000-ID safety cap; external indexes fetch candidates progressively.</item>
+            <item>Category-scoped search eligibility uses inline catid lists so index lookups do not lose whereIn placeholders.</item>
+            <item>Phrase FULLTEXT query failures again trigger the chunk LIKE fallback.</item>
+            <item>Metadata backup export stops after MAX_DOCUMENTS + 1 rows when rejecting oversized libraries.</item>
+        </fix>
+        <change>
+            <item>External search-index DB connections use DatabaseFactory::getDriver instead of deprecated DatabaseDriver::getInstance.</item>
+            <item>Document, Tag, and Folder batch table check() validation throws RuntimeException; AdminModel still maps save failures to form messages on Joomla 6.</item>
+        </change>
+        <note>
+            <item>Requires Joomla 6.0+ and PHP 8.3.0+.</item>
+            <item>Install and update only through pkg_devartdocuments.</item>
+            <item>Description formatting change is intentional and visible on frontend cards.</item>
+            <item>Sites that previously granted Settings to Manager groups must grant component Configure / core.admin after update.</item>
+            <item>Reliable PDF full-text indexing needs pdftotext and PHP proc_open allowed for that site; pure-PHP fallback is best-effort only.</item>
+            <item>DocumentModel form validation still uses setError until Joomla FormController replaces that path.</item>
+            <item>Includes all 1.1.13 / 1.1.12 / 1.1.11 / 1.1.10 / 1.1.9 / 1.1.8 / 1.1.7 fixes.</item>
+        </note>
+    </changelog>
+
+    <changelog>
+        <element>pkg_devartdocuments</element>
+        <type>package</type>
         <version>1.1.13</version>
         <fix>
             <item>Document SEF URLs use a dedicated category menu Itemid, including menus bound via content_scope=categories and a single catids value (e.g. /docs/go-on/… instead of /docs/{id}-alias/…).</item>
